@@ -3,7 +3,7 @@
   --bg-deep: #21252b;
   --bg-soft: #2c313a;
   --text: #abb2bf;
-  --muted: #7c8494;
+  --muted: #8f97a6;
   --white: #ffffff;
   --accent: #c778dd;
   --accent-soft: rgba(199, 120, 221, 0.14);
@@ -127,6 +127,7 @@ img {
 
 .desktop-nav a {
   color: var(--text);
+  padding-block: 0.4rem;
   transition: color 0.2s ease;
 }
 
@@ -139,9 +140,9 @@ img {
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 42px;
-  height: 42px;
-  padding: 0 10px;
+  width: 44px;
+  height: 44px;
+  padding: 0 11px;
   background: transparent;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -268,7 +269,7 @@ img {
   max-width: 430px;
   background: #21252b;
   border: 1px solid rgba(171, 178, 191, 0.2);
-  border-radius: 6px;
+  border-radius: var(--radius);
   overflow: hidden;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
@@ -841,7 +842,7 @@ img {
   .mobile-menu a {
     color: var(--text);
     font-size: 1.15rem;
-    padding: 0.45rem 0;
+    padding: 0.55rem 0;
   }
 
   .mobile-socials {
