@@ -252,39 +252,7 @@ img {
   border-color: var(--white);
 }
 
-.now {
-  margin-top: 2rem;
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-  flex-wrap: wrap;
-}
 
-.now a {
-  color: var(--white);
-  border-bottom: 1px dashed var(--accent);
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  background: var(--green);
-  border-radius: 50%;
-  box-shadow: 0 0 0 4px rgba(152, 195, 121, 0.14);
-  animation: pulse 2.4s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 3px rgba(152, 195, 121, 0.12);
-  }
-  50% {
-    box-shadow: 0 0 0 7px rgba(152, 195, 121, 0.05);
-  }
-}
 
 /* Hero art */
 

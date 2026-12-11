@@ -187,10 +187,6 @@ export default function App() {
                   Ver proyectos
                 </a>
               </div>
-              <p className="now">
-                <span className="dot" aria-hidden="true" />
-                Actualmente trabajando en <a href="#proyectos">Cuadre IQ</a>
-              </p>
             </div>
 
             <div className="hero-art" data-reveal>
