@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { about, navLinks, profile, projects, skillGroups, taglines, tools } from './data'
+import { about, navLinks, profile, projects, skillGroups } from './data'
 
 function Icon({ name, size = 18 }) {
   const common = {
@@ -63,60 +63,6 @@ function BrandMark() {
   )
 }
 
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(false)
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setReduced(mq.matches)
-    update()
-    mq.addEventListener('change', update)
-    return () => mq.removeEventListener('change', update)
-  }, [])
-
-  return reduced
-}
-
-function Typewriter({ words }) {
-  const reduced = usePrefersReducedMotion()
-  const [index, setIndex] = useState(0)
-  const [text, setText] = useState('')
-  const [deleting, setDeleting] = useState(false)
-
-  useEffect(() => {
-    if (reduced) {
-      setText(words[0])
-      return
-    }
-
-    const word = words[index]
-    let delay = deleting ? 28 : 55
-    if (!deleting && text === word) delay = 1700
-    if (deleting && text === '') delay = 300
-
-    const timeout = setTimeout(() => {
-      if (!deleting) {
-        if (text === word) setDeleting(true)
-        else setText(word.slice(0, text.length + 1))
-      } else if (text === '') {
-        setDeleting(false)
-        setIndex((value) => (value + 1) % words.length)
-      } else {
-        setText(word.slice(0, text.length - 1))
-      }
-    }, delay)
-
-    return () => clearTimeout(timeout)
-  }, [text, deleting, index, reduced, words])
-
-  return (
-    <span className="typewriter" aria-hidden="true">
-      <span>{text}</span>
-      <span className="caret" />
-    </span>
-  )
-}
-
 function Pixels({ className = '' }) {
   return <span className={`pixels ${className}`} aria-hidden="true" />
 }
@@ -130,29 +76,6 @@ function SectionTitle({ title, action }) {
       </h2>
       <span className="line" />
       {action}
-    </div>
-  )
-}
-
-function ToolMarquee({ items }) {
-  return (
-    <div className="tools-marquee" aria-label="Herramientas principales">
-      <div className="marquee-track">
-        <ul className="marquee-group">
-          {items.map((item) => (
-            <li className="marquee-item" key={item}>
-              {item}
-            </li>
-          ))}
-        </ul>
-        <ul className="marquee-group" aria-hidden="true">
-          {items.map((item) => (
-            <li className="marquee-item" key={`dup-${item}`}>
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
     </div>
   )
 }
@@ -248,18 +171,12 @@ export default function App() {
           <Pixels className="hero-pixels-left" />
           <div className="container hero-grid">
             <div className="hero-copy" data-reveal>
-              <p className="eyebrow">
-                <span className="sr-only">{profile.tagline}</span>
-                <span aria-hidden="true">// </span>
-                <Typewriter words={taglines} />
-              </p>
-              <h1>
-                Desarrollo de software con enfoque en{' '}
-                <span className="accent">automatización</span>
-              </h1>
+              <p className="eyebrow">// Portafolio</p>
+              <h1>Kevin Escorcia</h1>
+              <p className="hero-role">{profile.role}</p>
               <p className="lead">
-                Automatizo procesos con agentes que trabajan sobre tus documentos: RAG, modelos
-                locales y flujos que resuelven tareas repetitivas.
+                Desarrollo aplicaciones web completas: frontend, bases de datos y funcionalidades
+                con IA.
               </p>
               <div className="hero-actions">
                 <a className="btn primary" href="#contacto">
@@ -290,15 +207,15 @@ export default function App() {
                     {'{'}
                   </span>
                   <span className="line">
-                    {'  '}rol: <span className="tok-str">'Automatización con IA'</span>,
+                    {'  '}rol: <span className="tok-str">'Full Stack'</span>,
                   </span>
                   <span className="line">
-                    {'  '}foco: <span className="tok-str">'Agentes &amp; RAG'</span>,
+                    {'  '}foco: <span className="tok-str">'Frontend &amp; datos'</span>,
                   </span>
                   <span className="line">
-                    {'  '}stack: [<span className="tok-str">'RAG'</span>,{' '}
-                    <span className="tok-str">'Ollama'</span>,{' '}
-                    <span className="tok-str">'Qdrant'</span>],
+                    {'  '}stack: [<span className="tok-str">'React'</span>,{' '}
+                    <span className="tok-str">'Python'</span>,{' '}
+                    <span className="tok-str">'PostgreSQL'</span>],
                   </span>
                   <span className="line">
                     {'  '}disponible: <span className="tok-bool">true</span>
@@ -306,23 +223,47 @@ export default function App() {
                   <span className="line">{'}'}</span>
                 </div>
               </div>
-              <span className="chip chip-a">RAG</span>
-              <span className="chip chip-b">Ollama</span>
-              <span className="chip chip-c">IA</span>
-              <span className="chip chip-d">Qdrant</span>
             </div>
           </div>
         </section>
 
-        <ToolMarquee items={tools} />
+        <section id="sobre-mi" className="section">
+          <div className="container">
+            <SectionTitle title="sobre-mí" />
+            <div className="about-grid">
+              <div className="about-text" data-reveal>
+                {about.map((paragraph) => (
+                  <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+                ))}
+                <a className="text-link" href={profile.github} target="_blank" rel="noreferrer">
+                  Leer más <span>-&gt;</span>
+                </a>
+              </div>
+              <div className="about-art" data-reveal aria-hidden="true">
+                <span className="about-square about-square-a" />
+                <span className="about-square about-square-b" />
+                <span className="about-monogram">&lt;KE/&gt;</span>
+                <Pixels className="about-pixels" />
+              </div>
+            </div>
+          </div>
+        </section>
 
-        <section className="quote-section">
-          <div className="container quote-inner" data-reveal>
-            <span className="quote-mark" aria-hidden="true">
-              “
-            </span>
-            <blockquote>La simplicidad es el requisito previo de la fiabilidad.</blockquote>
-            <cite>— Edsger W. Dijkstra</cite>
+        <section id="habilidades" className="section">
+          <div className="container">
+            <SectionTitle title="habilidades" />
+            <div className="skills-grid">
+              {skillGroups.map((group) => (
+                <div className="skill-col" data-reveal key={group.title}>
+                  <h3>{group.title}</h3>
+                  <ul>
+                    {group.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -368,53 +309,13 @@ export default function App() {
           </div>
         </section>
 
-        <section id="habilidades" className="section">
-          <div className="container">
-            <SectionTitle title="habilidades" />
-            <div className="skills-grid">
-              {skillGroups.map((group) => (
-                <div className="skill-col" data-reveal key={group.title}>
-                  <h3>{group.title}</h3>
-                  <ul>
-                    {group.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="sobre-mi" className="section">
-          <div className="container">
-            <SectionTitle title="sobre-mí" />
-            <div className="about-grid">
-              <div className="about-text" data-reveal>
-                {about.map((paragraph) => (
-                  <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-                ))}
-                <a className="text-link" href={profile.github} target="_blank" rel="noreferrer">
-                  Leer más <span>-&gt;</span>
-                </a>
-              </div>
-              <div className="about-art" data-reveal aria-hidden="true">
-                <span className="about-square about-square-a" />
-                <span className="about-square about-square-b" />
-                <span className="about-monogram">&lt;KE/&gt;</span>
-                <Pixels className="about-pixels" />
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section id="contacto" className="section">
           <div className="container">
             <SectionTitle title="contacto" />
             <div className="contact-grid">
               <p className="contact-copy" data-reveal>
                 Estoy abierto a prácticas, proyectos freelance y oportunidades donde pueda aportar
-                en automatización, agentes de IA y diseño. Si tienes una idea o una vacante,
+                en desarrollo full stack, frontend, datos o IA. Si tienes una idea o una vacante,
                 escríbeme.
               </p>
               <div className="contact-card" data-reveal>

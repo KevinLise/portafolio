@@ -1,8 +1,7 @@
 export const profile = {
   name: 'Kevin Escorcia',
   fullName: 'Kevin Andrés Escorcia Salgado',
-  role: 'Desarrollo de software · Automatización con IA',
-  tagline: 'Automatización con IA · Agentes RAG',
+  role: 'Desarrollador Full Stack',
   location: 'Colombia',
   email: 'kescorci5@gmail.com',
   github: 'https://github.com/KevinLise',
@@ -10,13 +9,12 @@ export const profile = {
 }
 
 export const navLinks = [
-  { label: 'proyectos', href: '#proyectos' },
-  { label: 'habilidades', href: '#habilidades' },
   { label: 'sobre-mí', href: '#sobre-mi' },
+  { label: 'habilidades', href: '#habilidades' },
+  { label: 'proyectos', href: '#proyectos' },
   { label: 'contacto', href: '#contacto' },
 ]
 
-// Contenido tomado del README del perfil de GitHub: github.com/KevinLise
 export const projects = [
   {
     id: 'academia-ai',
@@ -67,20 +65,20 @@ export const projects = [
 
 export const skillGroups = [
   {
-    title: 'Automatización',
-    items: ['Agentes IA', 'RAG', 'Prompt engineering', 'Flujos automatizados'],
+    title: 'Lenguajes',
+    items: ['Python', 'JavaScript', 'HTML', 'CSS', 'SQL'],
   },
   {
-    title: 'Modelos & datos',
-    items: ['Ollama', 'LLMs locales', 'Embeddings', 'Qdrant'],
+    title: 'Frontend',
+    items: ['React', 'Vue', 'Tailwind CSS', 'Vite'],
   },
   {
-    title: 'Documentos',
-    items: ['OCR', 'Extracción de datos', 'Clasificación'],
+    title: 'Backend & datos',
+    items: ['FastAPI', 'PostgreSQL', 'SQLite', 'Qdrant'],
   },
   {
-    title: 'Diseño',
-    items: ['UI/UX', 'Prototipado'],
+    title: 'IA & automatización',
+    items: ['RAG', 'Agentes IA', 'Ollama', 'OCR'],
   },
   {
     title: 'Herramientas',
@@ -88,30 +86,8 @@ export const skillGroups = [
   },
 ]
 
-// Herramientas que se muestran en el carrusel del hero
-export const tools = [
-  'Agentes IA',
-  'RAG',
-  'Ollama',
-  'Qdrant',
-  'OCR',
-  'Prompt engineering',
-  'LLMs locales',
-  'Embeddings',
-  'Automatización',
-  'Extracción de datos',
-]
-
-// Frases que rota el typewriter del hero
-export const taglines = [
-  'Automatización con IA',
-  'Agentes sobre RAG',
-  'LLMs locales · OCR',
-  'Diseño de producto',
-]
-
 export const about = [
-  'Soy desarrollador de software con enfoque en automatización. Diseño agentes que trabajan sobre RAG: conecto modelos, documentos y flujos para que las tareas repetitivas se resuelvan solas.',
-  'Mi enfoque es entender el proceso, diseñar la solución y orquestar las herramientas de IA. Uso la IA como mi principal herramienta de trabajo y cuido cada detalle de lo que entrego.',
-  'También diseño: me importa cómo se ve y cómo se siente el producto, desde la interfaz hasta la documentación. Estoy abierto a proyectos de automatización, agentes y diseño.',
+  'Soy Kevin Escorcia, desarrollador full stack. Construyo aplicaciones web completas, desde la interfaz hasta la base de datos.',
+  'Trabajo el frontend con React, Vue y Tailwind CSS, backends con Python y FastAPI, bases de datos como PostgreSQL, y sumo funcionalidades con IA cuando el proyecto lo necesita.',
+  'Busco prácticas, proyectos freelance o un equipo donde pueda aportar de punta a punta y seguir creciendo.',
 ]
